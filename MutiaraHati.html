@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mutiara Hati Landing Page</title>
+    <!-- Link ke file CSS Anda -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- CDN Font Awesome untuk ikon (menggantikan Lucide React) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      xintegrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0V4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="icon" href="images/mutilogo.png" type="image/png">
+  
+  </head>
+  <body>
+    <!-- Main container for the whole application, equivalent to the outer div in React -->
+    <div class="app-container">
+      <!-- Placeholder for Navbar component -->
+    <header class="navbar-placeholder">
+        <nav class="navbar-content">
+            <div class="navbar-logo">
+                <!-- Logo image -->
+                <img src="images/logo.png" alt="Mutiara Hati Logo" class="logo-image" />
+            </div>
+            
+            <!-- Tombol Menu Mobile -->
+            <button class="mobile-menu-btn">☰</button>
+            
+            <ul class="navbar-links">
+                <li><a href="#Beranda">Beranda</a></li>
+                <li><a href="#Kelas">Kelas</a></li>
+                <li><a href="#Laporan">Laporan</a></li>
+            </ul>
+        </nav>
+
+          <script>
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navbarLinks = document.querySelector('.navbar-links');
+        const navItems = document.querySelectorAll('.navbar-links a');
+
+        // Toggle menu
+        menuBtn.addEventListener('click', () => {
+            navbarLinks.classList.toggle('active');
+        });
+
+        // Tutup menu setelah memilih item
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navbarLinks.classList.remove('active');
+            });
+        });
+    </script>
+
+    </header>
+      <!--BERESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS-->
+
+      <main>
+        <!-- Placeholder for Hero component -->
+        <section class="hero-section" id="Beranda">
+          <div class="hero-container">
+            <!-- Text Content -->
+            <div class="hero-content">
+              <h1>Mutiara Hati <span>SmartSchool</span> System</h1>
+              <p>Platform Pengelolaan dan Manajemen <strong>Sekolah</strong> dengan solusi <strong>digital</strong> terintegrasi untuk mempermudah kegiatan sekolah. Satu sistem yang efisien, modern, dan mudah digunakan.</p>
+              <div class="hero-cta">
+                <button class="hero-button">🚀 Get Started Now</button>
+              </div>
+            </div>
+
+            <!-- Vertical Carousel -->
+            <div class="vertical-carousel">
+              <img src="images/muti_1.jpg" alt="Fitur 1" class="carousel-img active" />
+              <img src="images/mutigbr3.jpg" alt="Fitur 2" class="carousel-img prev" />
+              <img src="images/mutigbr2.jpg" alt="Fitur 3" class="carousel-img next" />
+            </div>
+          </div>
+        </section>
+
+        <script>
+          const images = document.querySelectorAll(".carousel-img");
+          let current = 0;
+
+          function rotateCarousel() {
+            images.forEach((img) => img.classList.remove("active", "prev", "next"));
+
+            const prevIndex = (current - 1 + images.length) % images.length;
+            const nextIndex = (current + 1) % images.length;
+
+            images[current].classList.add("active");
+            images[prevIndex].classList.add("prev");
+            images[nextIndex].classList.add("next");
+
+            current = nextIndex;
+          }
+
+          rotateCarousel();
+          setInterval(rotateCarousel, 3000);
+        </script>
+        <section class="portal-section" id="Kelas">
+          <div class="section-wrapper">
+            <h2 class="portal-title">Platform Portal Sistem</h2>
+            <p class="portal-subtitle">Pilih jenjang pendidikan untuk mengelola sistem di Mutiara Hati</p>
+
+            <div class="portal-grid">
+              <!-- Card Unit Persiapan -->
+              <div class="portal-card green-card">
+                <div>
+                  <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                  <h3>Unit Persiapan - Mutiara Hati</h3>
+                  <p>Manajemen pembelajaran Unit Persiapan, absensi, laporan perkembangan, dan komunikasi orang tua.</p>
+                </div>
+                <a href="https://sites.google.com/mutiarahatibandung.sch.id/management-up-muti-20252026/looker-atasan-up" class="portal-btn green-btn"> Masuk ke Platform UP </a>
+              </div>
+
+              <!-- Card TK -->
+              <div class="portal-card yellow-card">
+                <div>
+                  <div class="card-icon"><i class="fas fa-school"></i></div>
+                  <h3>TK - Mutiara Hati</h3>
+                  <p>Manajemen pembelajaran anak usia dini, absensi, laporan perkembangan, dan komunikasi orang tua.</p>
+                </div>
+                <a href="https://sites.google.com/mutiarahatibandung.sch.id/management-tk-muti-20252026/looker-atasan-tk" class="portal-btn yellow-btn"> Masuk ke Platform TK </a>
+              </div>
+
+              <!-- Card SD -->
+              <div class="portal-card red-card">
+                <div>
+                  <div class="card-icon"><i class="fas fa-book"></i></div>
+                  <h3>SD Mutiara Hati</h3>
+                  <p>Manajemen pembelajaran anak sekolah dasar, absensi, laporan perkembangan, dan komunikasi orang tua.</p>
+                </div>
+                <a href="https://sites.google.com/mutiarahatibandung.sch.id/management-sd-muti-20252026/looker-atasan-sd-1" class="portal-btn red-btn"> Masuk ke Platform SD </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+             <!--BERESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS-->
+
+     
+        <!-- Placeholder for Portal component -->
+        <section class="management-portal" id="Laporan">
+  <div class="management-container">
+    <div class="management-header">
+      <h2 class="management-title">Teknologi Manajemen Sekolah</h2>
+      <p class="management-subtitle">Merancang sistem pendidikan untuk masa depan yang lebih cerah</p>
+    </div>
+
+    <div class="management-features">
+      <!-- Feature 1 -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-clipboard-check"></i>
+        </div>
+        <h3>Attendance Report</h3>
+        <p>Digunakan untuk memantau dan merekap kehadiran guru secara berkala.</p>
+        <a href="#" class="feature-link">Akses Laporan <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-pray"></i>
+        </div>
+        <h3>Mutaba'ah</h3>
+        <p>Mendukung pelaporan aktivitas ibadah guru dalam rangka pembinaan spiritual.</p>
+        <a href="#" class="feature-link">Akses Laporan <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <h3>Journal Report</h3>
+        <p>Mencatat dan merangkum aktivitas kerja guru pada setiap sesi pembelajaran.</p>
+        <a href="#" class="feature-link">Akses Laporan <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+</section>
+
+      </main>
+
+      <!-- Placeholder for Footer component -->
+      <footer class="footer-placeholder">
+        <div class="footer-content">
+          <p>&copy; 2025 Mutiara Hati. All rights reserved.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
